@@ -1,15 +1,13 @@
 const express = require('express'); 
 const app = express(); 
-const userRoutes = require('./routes/userRoutes');  
- 
-// Middleware para interpretar JSON no corpo das requisições 
+const productRoutes = require('./routes/productRoutes'); // Nome ajustado para o novo arquivo
+
+app.use(express.static('public')); 
 app.use(express.json()); 
- 
-// Aplica as rotas de usuário com o prefixo '/users' 
-// O caminho '/' no userRoutes.js se torna '/users' aqui. 
-app.use('/clientes', userRoutes);  
- 
-// Inicia o servidor na porta 3000 
+
+// Rota base para produtos
+app.use('/produtos', productRoutes);  
+ 
 app.listen(3000, () => { 
-    console.log('Servidor rodando em http://localhost:3000'); 
-}); 
+    console.log('Servidor rodando em http://localhost:3000'); 
+});
